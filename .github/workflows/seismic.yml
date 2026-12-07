@@ -137,7 +137,7 @@ concurrency:
 jobs:
   static:
     name: validate Seismic module
-    runs-on: ubuntu-24.04
+    runs-on: depot-ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
 
@@ -360,7 +360,7 @@ jobs:
       github.ref == 'refs/heads/seismic' &&
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: build
-    runs-on: ubuntu-24.04
+    runs-on: depot-ubuntu-24.04-4
     permissions:
       contents: write
       id-token: write
@@ -578,7 +578,7 @@ jobs:
     needs:
       - build
       - reprotest-build
-    runs-on: ubuntu-24.04
+    runs-on: depot-ubuntu-24.04
     steps:
       - name: Download checksums
         uses: actions/download-artifact@v8
